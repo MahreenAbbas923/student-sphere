@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StudentSphere</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/validation.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <aside>
+      <strong><i data-icon="cap"></i>Student<span>Sphere</span></strong
+      ><small>WORKSPACE</small>
+      <nav>
+        <a href="#dashboard"><i data-icon="grid"></i>Dashboard</a
+        ><a href="#students"><i data-icon="people"></i>Students</a>
+      </nav>
+    </aside>
+    <header>
+      <b id="location"></b
+      ><span><i data-icon="calendar"></i><time></time></span>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1></h1>
+          <p id="subtitle"></p>
+        </div>
+        <button id="add"><i data-icon="plus"></i>Add Student</button>
+      </div>
+      <section id="stats"></section>
+      <article>
+        <h2>Student Directory</h2>
+        <div class="filters">
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              type="search"
+              id="search"
+              placeholder="Search by name or registration number"
+              aria-label="Search by name or registration number"
+          /></label>
+          <select id="department" aria-label="Filter by department">
+            <option value="">All Departments</option>
+          </select>
+          <select id="semester" aria-label="Filter by semester">
+            <option value="">All Semesters</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Registration No.</th>
+                <th>Department</th>
+                <th>Program</th>
+                <th>Semester</th>
+                <th>Contact Number</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <footer>
+          <span id="count"></span>
+          <div>
+            <button id="prev" aria-label="Previous page">‹</button
+            ><b id="page"></b
+            ><button id="next" aria-label="Next page">›</button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <dialog id="editor" aria-labelledby="title">
+      <form>
+        <h2 id="title"></h2>
+        <div class="fields">
+          <label
+            >Registration Number<input
+              required
+              name="registration"
+              maxlength="40"
+          /></label>
+          <label>Full Name<input required name="name" maxlength="100" /></label>
+          <label class="wide"
+            >Email<input required type="email" name="email" maxlength="254"
+          /></label>
+          <label
+            >Department<input
+              required
+              name="department"
+              list="options"
+              maxlength="100" /><datalist id="options"></datalist
+          ></label>
+          <label
+            >Program<input required name="program" maxlength="100"
+          /></label>
+          <label
+            >Semester<select required name="semester">
+              <option value="">Select semester</option>
+            </select></label
+          >
+          <label
+            >Contact Number<input
+              required
+              type="tel"
+              name="contact"
+              maxlength="25"
+          /></label>
+        </div>
+        <div class="buttons">
+          <button type="button" class="cancel">Cancel</button
+          ><button id="save">Save Student</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="warning">
+      <h2 id="warning">Delete student?</h2>
+      <p></p>
+      <div class="buttons">
+        <button class="cancel" autofocus>Cancel</button
+        ><button id="delete">Delete Student</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
